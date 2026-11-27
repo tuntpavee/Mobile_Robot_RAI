@@ -1,0 +1,59 @@
+scan_to_scan_filter_chain:
+  ros__parameters:
+    # pillar windows widened by 3 deg each side (2026-10-16): rear-right pillar edge was 0.5 deg from
+    # its window and leaked a 0.24 m return during a turn, triggering a safety stop
+    filter_chain: ["filter1", "filter2", "filter3", "filter4", "filter5", "filter6"]
+
+    filter1:
+      name: front_right_pillar
+      type: laser_filters/LaserScanAngularBoundsFilterInPlace
+      params:
+        lower_angle: -0.9457
+        upper_angle: -0.6403
+    filter2:
+      name: front_left_pillar
+      type: laser_filters/LaserScanAngularBoundsFilterInPlace
+      params:
+        lower_angle: 0.6316
+        upper_angle: 0.9195
+    filter3:
+      name: rear_right_pillar
+      type: laser_filters/LaserScanAngularBoundsFilterInPlace
+      params:
+        lower_angle: -2.4707
+        upper_angle: -2.2090
+    filter4:
+      name: rear_left_pillar
+      type: laser_filters/LaserScanAngularBoundsFilterInPlace
+      params:
+        lower_angle: 2.1828
+        upper_angle: 2.5144
+    # 2026-10-21: thin robot-mounted part at body +26..+27 deg, 0.36-0.43 m (constant in the body
+    # frame, blocked the 0.45 m forward safety stop). Only points inside this small box are dropped,
+    # so walls beyond ~0.47 m in that direction stay visible.
+    filter5:
+      name: front_left_part
+      type: laser_filters/LaserScanBoxFilter
+      params:
+        box_frame: base_scan
+        min_x: 0.10    # 0.28 -> 0.25 -> 0.20 -> 0.10: a loose part on the robot shakes into view at +19..+25 deg, 0.19-0.44 m (2026-10-21)
+        max_x: 0.47
+        min_y: 0.08    # was 0.12: the part also shows at +20 deg 0.35 m while driving (2026-10-21)
+        max_y: 0.25
+        min_z: -0.10
+        max_z: 0.10
+        invert: false
+    # 2026-11-13: rear-right pillar edge leaks at -142 deg, 0.38 m (just past filter3), after the repair; it failed the
+    # RTH self-check. Small box only, so walls beyond ~0.45 m in that direction stay visible.
+    filter6:
+      name: rear_right_part
+      type: laser_filters/LaserScanBoxFilter
+      params:
+        box_frame: base_scan
+        min_x: -0.37
+        max_x: -0.24
+        min_y: -0.31
+        max_y: -0.18
+        min_z: -0.10
+        max_z: 0.10
+        invert: false

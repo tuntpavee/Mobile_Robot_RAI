@@ -1,3 +1,14 @@
 /ros2_ws/build
 /ros2_ws/log
 /ros2_ws/install
+
+# iRED runtime files
+__pycache__/
+*.pyc
+*.log
+panel_logs/
+backup_*/
+refbox_outbox/
+refbox_state.json
+panel_config.json
+test_layout.json

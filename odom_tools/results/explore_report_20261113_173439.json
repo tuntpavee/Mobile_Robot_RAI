@@ -1,0 +1,64 @@
+{
+ "report": {
+  "BS": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-BS",
+   "zone": "C_Z21",
+   "rotation_deg": 270,
+   "field": [
+    1.657,
+    0.478,
+    -95.8
+   ],
+   "map": [
+    -2.317,
+    3.375,
+    132.7
+   ],
+   "sightings": 60,
+   "spread_m": 0.009,
+   "sides_seen": [
+    "input",
+    "output"
+   ]
+  },
+  "CS1": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-CS1",
+   "zone": "C_Z54",
+   "rotation_deg": 0,
+   "field": [
+    4.378,
+    3.243,
+    -2.9
+   ],
+   "map": [
+    -2.049,
+    -0.495,
+    -134.4
+   ],
+   "sightings": 6,
+   "spread_m": 0.012,
+   "sides_seen": [
+    "output"
+   ]
+  }
+ },
+ "explore_s": 66.4,
+ "events": [
+  {
+   "t": 20.4,
+   "goal": "C_Z32",
+   "status": "succeeded",
+   "drive_s": 20.4
+  }
+ ],
+ "time": "2026-11-13 17:32:28",
+ "assumption": "rotation = direction the input side faces",
+ "home": {
+  "status": "succeeded",
+  "drive_s": 124.6
+ }
+}

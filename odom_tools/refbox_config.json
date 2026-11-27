@@ -1,0 +1,5 @@
+{
+ "broker": "<referee IP>",
+ "port": 1883,
+ "topic_ip": "auto"
+}

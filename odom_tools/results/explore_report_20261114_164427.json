@@ -1,0 +1,87 @@
+{
+ "report": {
+  "BS": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-BS",
+   "zone": "C_Z54",
+   "rotation_deg": 270,
+   "field": [
+    4.674,
+    3.609,
+    -94.8
+   ],
+   "map": [
+    -1.971,
+    -0.959,
+    133.7
+   ],
+   "sightings": 42,
+   "spread_m": 0.009,
+   "sides_seen": [
+    "input"
+   ]
+  },
+  "CS1": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-CS1",
+   "zone": "C_Z12",
+   "rotation_deg": 90,
+   "field": [
+    0.859,
+    1.739,
+    92.8
+   ],
+   "map": [
+    -0.844,
+    3.137,
+    -38.7
+   ],
+   "sightings": 18,
+   "spread_m": 0.001,
+   "sides_seen": [
+    "input"
+   ]
+  }
+ },
+ "explore_s": 300.9,
+ "events": [
+  {
+   "t": 24.9,
+   "goal": "C_Z32",
+   "status": "succeeded",
+   "drive_s": 24.9
+  },
+  {
+   "t": 88.8,
+   "goal": "view 1 C_Z43",
+   "status": "succeeded",
+   "drive_s": 19.4
+  },
+  {
+   "t": 152.8,
+   "goal": "view 2 C_Z44",
+   "status": "succeeded",
+   "drive_s": 14.2
+  },
+  {
+   "t": 224.9,
+   "goal": "view 3 C_Z34",
+   "status": "succeeded",
+   "drive_s": 22.5
+  },
+  {
+   "t": 297.9,
+   "goal": "approach CS1 (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 23.9
+  }
+ ],
+ "time": "2026-11-14 16:43:43",
+ "assumption": "rotation = direction the input side faces",
+ "home": {
+  "status": "succeeded",
+  "drive_s": 42.4
+ }
+}

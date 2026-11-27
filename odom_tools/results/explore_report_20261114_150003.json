@@ -1,0 +1,117 @@
+{
+ "report": {
+  "BS": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-BS",
+   "zone": "C_Z14",
+   "rotation_deg": 90,
+   "field": [
+    0.545,
+    3.694,
+    84.0
+   ],
+   "map": [
+    0.829,
+    2.077,
+    -47.5
+   ],
+   "sightings": 14,
+   "spread_m": 0.009,
+   "sides_seen": [
+    "output"
+   ]
+  },
+  "CS1": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-CS1",
+   "zone": "C_Z44",
+   "rotation_deg": 270,
+   "field": [
+    3.817,
+    3.541,
+    -94.7
+   ],
+   "map": [
+    -1.454,
+    -0.272,
+    133.8
+   ],
+   "sightings": 60,
+   "spread_m": 0.041,
+   "sides_seen": [
+    "input"
+   ]
+  }
+ },
+ "explore_s": 363.6,
+ "events": [
+  {
+   "t": 27.8,
+   "goal": "C_Z32",
+   "status": "succeeded",
+   "drive_s": 27.8
+  },
+  {
+   "t": 88.5,
+   "goal": "approach BS (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 14.7
+  },
+  {
+   "t": 91.8,
+   "goal": "approach CS1 (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 0.1
+  },
+  {
+   "t": 101.2,
+   "goal": "view 1 C_Z43",
+   "status": "succeeded",
+   "drive_s": 6.5
+  },
+  {
+   "t": 150.0,
+   "goal": "approach BS (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 2.1
+  },
+  {
+   "t": 171.1,
+   "goal": "view 3 C_Z34",
+   "status": "succeeded",
+   "drive_s": 18.1
+  },
+  {
+   "t": 234.1,
+   "goal": "approach BS (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 17.7
+  },
+  {
+   "t": 261.3,
+   "goal": "view 4 C_Z35",
+   "status": "succeeded",
+   "drive_s": 24.2
+  },
+  {
+   "t": 324.7,
+   "goal": "approach BS (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 18.3
+  },
+  {
+   "t": 363.6,
+   "goal": "view 5 C_Z23",
+   "status": "succeeded",
+   "drive_s": 35.9
+  }
+ ],
+ "time": "2026-11-14 14:59:21",
+ "assumption": "rotation = direction the input side faces",
+ "home": {
+  "status": "succeeded",
+  "drive_s": 40.3
+ }
+}

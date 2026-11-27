@@ -1,0 +1,169 @@
+{
+ "route": [
+  "C_Z45",
+  "C_Z22",
+  "C_Z33",
+  "C_Z52",
+  "C_Z15",
+  "C_Z12",
+  "C_Z43",
+  "C_Z35",
+  "C_Z25",
+  "C_Z44",
+  "C_Z54",
+  "C_Z11"
+ ],
+ "remaining_end": [],
+ "legs": [
+  {
+   "zone": "C_Z32 (red, pass)",
+   "status": "succeeded",
+   "drive_s": 17.8
+  },
+  {
+   "zone": "C_Z22",
+   "status": "confirmed en route",
+   "drive_s": 14.9,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    1.52,
+    1.48
+   ],
+   "in_zone": "C_Z22"
+  },
+  {
+   "zone": "C_Z12",
+   "status": "confirmed en route",
+   "drive_s": 15.5,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    0.72,
+    1.47
+   ],
+   "in_zone": "C_Z12"
+  },
+  {
+   "zone": "C_Z11",
+   "status": "confirmed en route",
+   "drive_s": 13.7,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    0.74,
+    0.68
+   ],
+   "in_zone": "C_Z11"
+  },
+  {
+   "zone": "C_Z33",
+   "status": "confirmed en route",
+   "drive_s": 27.5,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    2.45,
+    2.53
+   ],
+   "in_zone": "C_Z33"
+  },
+  {
+   "zone": "C_Z43",
+   "status": "confirmed en route",
+   "drive_s": 23.9,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    3.07,
+    2.77
+   ],
+   "in_zone": "C_Z43"
+  },
+  {
+   "zone": "C_Z44",
+   "status": "confirmed en route",
+   "drive_s": 9.3,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    3.44,
+    3.31
+   ],
+   "in_zone": "C_Z44"
+  },
+  {
+   "zone": "C_Z54",
+   "status": "confirmed en route",
+   "drive_s": 15.7,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    4.19,
+    3.44
+   ],
+   "in_zone": "C_Z54"
+  },
+  {
+   "zone": "C_Z45",
+   "status": "confirmed en route",
+   "drive_s": 15.5,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    3.48,
+    4.31
+   ],
+   "in_zone": "C_Z45"
+  },
+  {
+   "zone": "C_Z35",
+   "status": "confirmed en route",
+   "drive_s": 13.5,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    2.48,
+    4.31
+   ],
+   "in_zone": "C_Z35"
+  },
+  {
+   "zone": "C_Z25",
+   "status": "confirmed en route",
+   "drive_s": 13.7,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    1.48,
+    4.28
+   ],
+   "in_zone": "C_Z25"
+  },
+  {
+   "zone": "C_Z15",
+   "status": "confirmed en route",
+   "drive_s": 15.5,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    0.71,
+    4.27
+   ],
+   "in_zone": "C_Z15"
+  },
+  {
+   "zone": "C_Z52",
+   "status": "confirmed en route",
+   "drive_s": 132.1,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    4.28,
+    1.53
+   ],
+   "in_zone": "C_Z52"
+  }
+ ],
+ "total_s": 486.3
+}

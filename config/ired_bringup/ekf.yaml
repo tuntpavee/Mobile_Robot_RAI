@@ -1,0 +1,35 @@
+ekf_filter_node:
+  ros__parameters:
+    frequency: 20.0
+    two_d_mode: true
+    publish_tf: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint   # URDF root; base_link hangs below it
+    world_frame: odom
+
+    # Wheel odometry: trust X, Y velocities (wheel yaw rate is unreliable on omni wheels)
+    odom0: /odom
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, false,
+                   false, false, false]
+
+    # IMU: yaw rate only. Its "absolute" yaw is just integrated gyro, so using both double-counts.
+    imu0: /ired/imu/data
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+
+    # ICP laser odometry: X, Y and yaw velocities from scan alignment (only while moving)
+    odom1: /odom_icp_gated   # icp_gate forwards /odom_icp only while the wheels turn
+    odom1_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, true,
+                   false, false, false]
+    odom1_differential: false

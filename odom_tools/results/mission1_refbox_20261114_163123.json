@@ -1,0 +1,169 @@
+{
+ "route": [
+  "C_Z12",
+  "C_Z24",
+  "C_Z44",
+  "C_Z22",
+  "C_Z55",
+  "C_Z52",
+  "C_Z23",
+  "C_Z15",
+  "C_Z43",
+  "C_Z21",
+  "C_Z33",
+  "C_Z11"
+ ],
+ "remaining_end": [],
+ "legs": [
+  {
+   "zone": "C_Z32 (red, pass)",
+   "status": "succeeded",
+   "drive_s": 26.9
+  },
+  {
+   "zone": "C_Z33",
+   "status": "succeeded",
+   "drive_s": 9.0,
+   "hold_s": 4.7,
+   "confirmed": true,
+   "field": [
+    2.45,
+    2.3
+   ],
+   "in_zone": "C_Z33"
+  },
+  {
+   "zone": "C_Z23",
+   "status": "succeeded",
+   "drive_s": 16.8,
+   "hold_s": 0.5,
+   "confirmed": true,
+   "field": [
+    1.48,
+    2.47
+   ],
+   "in_zone": "C_Z23"
+  },
+  {
+   "zone": "C_Z22",
+   "status": "succeeded",
+   "drive_s": 20.2,
+   "hold_s": 0.5,
+   "confirmed": true,
+   "field": [
+    1.53,
+    1.49
+   ],
+   "in_zone": "C_Z22"
+  },
+  {
+   "zone": "C_Z21",
+   "status": "succeeded",
+   "drive_s": 7.6,
+   "hold_s": 6.3,
+   "confirmed": true,
+   "field": [
+    1.49,
+    0.89
+   ],
+   "in_zone": "C_Z21"
+  },
+  {
+   "zone": "C_Z11",
+   "status": "succeeded",
+   "drive_s": 14.5,
+   "hold_s": 0.5,
+   "confirmed": true,
+   "field": [
+    0.7,
+    0.72
+   ],
+   "in_zone": "C_Z11"
+  },
+  {
+   "zone": "C_Z12",
+   "status": "succeeded",
+   "drive_s": 18.5,
+   "hold_s": 0.5,
+   "confirmed": true,
+   "field": [
+    0.71,
+    1.49
+   ],
+   "in_zone": "C_Z12"
+  },
+  {
+   "zone": "C_Z24",
+   "status": "succeeded",
+   "drive_s": 27.3,
+   "hold_s": 0.5,
+   "confirmed": true,
+   "field": [
+    1.47,
+    3.45
+   ],
+   "in_zone": "C_Z24"
+  },
+  {
+   "zone": "C_Z15",
+   "status": "succeeded",
+   "drive_s": 15.9,
+   "hold_s": 0.9,
+   "confirmed": true,
+   "field": [
+    0.69,
+    4.31
+   ],
+   "in_zone": "C_Z15"
+  },
+  {
+   "zone": "C_Z44",
+   "status": "succeeded",
+   "drive_s": 41.9,
+   "hold_s": 0.5,
+   "confirmed": true,
+   "field": [
+    3.48,
+    3.5
+   ],
+   "in_zone": "C_Z44"
+  },
+  {
+   "zone": "C_Z43",
+   "status": "succeeded",
+   "drive_s": 18.1,
+   "hold_s": 0.5,
+   "confirmed": true,
+   "field": [
+    3.49,
+    2.48
+   ],
+   "in_zone": "C_Z43"
+  },
+  {
+   "zone": "C_Z52",
+   "status": "succeeded",
+   "drive_s": 20.5,
+   "hold_s": 0.5,
+   "confirmed": true,
+   "field": [
+    4.29,
+    1.51
+   ],
+   "in_zone": "C_Z52"
+  },
+  {
+   "zone": "C_Z55",
+   "status": "canceled",
+   "drive_s": 217.5,
+   "hold_s": 0.0,
+   "confirmed": false,
+   "field": [
+    4.27,
+    4.16
+   ],
+   "in_zone": "C_Z55"
+  }
+ ],
+ "total_s": 482.9
+}

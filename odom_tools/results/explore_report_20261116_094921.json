@@ -1,0 +1,87 @@
+{
+ "report": {
+  "BS": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-BS",
+   "zone": "C_Z13",
+   "rotation_deg": 270,
+   "field": [
+    0.729,
+    2.676,
+    -99.7
+   ],
+   "map": [
+    -0.056,
+    2.614,
+    128.8
+   ],
+   "sightings": 60,
+   "spread_m": 0.025,
+   "sides_seen": [
+    "input"
+   ]
+  },
+  "CS1": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-CS1",
+   "zone": "C_Z44",
+   "rotation_deg": 270,
+   "field": [
+    3.027,
+    3.604,
+    -99.1
+   ],
+   "map": [
+    -0.883,
+    0.278,
+    129.4
+   ],
+   "sightings": 21,
+   "spread_m": 0.0,
+   "sides_seen": [
+    "input"
+   ]
+  }
+ },
+ "explore_s": 227.8,
+ "events": [
+  {
+   "t": 28.4,
+   "goal": "C_Z32",
+   "status": "succeeded",
+   "drive_s": 28.4
+  },
+  {
+   "t": 98.7,
+   "goal": "approach BS (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 22.5
+  },
+  {
+   "t": 128.5,
+   "goal": "approach CS1 (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 26.7
+  },
+  {
+   "t": 154.9,
+   "goal": "view 1 C_Z23",
+   "status": "succeeded",
+   "drive_s": 23.4
+  },
+  {
+   "t": 224.8,
+   "goal": "approach CS1 (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 24.6
+  }
+ ],
+ "time": "2026-11-16 09:48:54",
+ "assumption": "rotation = direction the input side faces",
+ "home": {
+  "status": "blocked (1 lidar points at body edge, e.g. +0.21,-0.40 m)",
+  "drive_s": 25.8
+ }
+}

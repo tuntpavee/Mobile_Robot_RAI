@@ -1,0 +1,93 @@
+{
+ "report": {
+  "BS": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-BS",
+   "zone": "C_Z44",
+   "rotation_deg": 90,
+   "field": [
+    3.855,
+    3.609,
+    87.8
+   ],
+   "map": [
+    -1.428,
+    -0.345,
+    -43.7
+   ],
+   "sightings": 44,
+   "spread_m": 0.02,
+   "sides_seen": [
+    "output"
+   ]
+  },
+  "CS1": {
+   "found": true,
+   "confirmed": true,
+   "type": "C-CS1",
+   "zone": "C_Z14",
+   "rotation_deg": 270,
+   "field": [
+    0.392,
+    3.581,
+    -90.1
+   ],
+   "map": [
+    0.845,
+    2.267,
+    138.4
+   ],
+   "sightings": 7,
+   "spread_m": 0.002,
+   "sides_seen": [
+    "input"
+   ]
+  }
+ },
+ "explore_s": 419.8,
+ "events": [
+  {
+   "t": 34.3,
+   "goal": "C_Z32",
+   "status": "succeeded",
+   "drive_s": 34.3
+  },
+  {
+   "t": 133.0,
+   "goal": "approach BS (1.0 m from tag)",
+   "status": "succeeded",
+   "drive_s": 54.3
+  },
+  {
+   "t": 169.0,
+   "goal": "view 1 C_Z43",
+   "status": "succeeded",
+   "drive_s": 33.0
+  },
+  {
+   "t": 240.0,
+   "goal": "view 3 C_Z34",
+   "status": "succeeded",
+   "drive_s": 21.9
+  },
+  {
+   "t": 305.7,
+   "goal": "view 4 C_Z35",
+   "status": "succeeded",
+   "drive_s": 16.7
+  },
+  {
+   "t": 386.3,
+   "goal": "view 5 C_Z23",
+   "status": "succeeded",
+   "drive_s": 34.3
+  }
+ ],
+ "time": "2026-11-14 14:49:05",
+ "assumption": "rotation = direction the input side faces",
+ "home": {
+  "status": "succeeded",
+  "drive_s": 48.9
+ }
+}

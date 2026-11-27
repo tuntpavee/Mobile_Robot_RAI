@@ -1,0 +1,17 @@
+{
+ "tx": -1.5769098297396122,
+ "ty": 4.933391874650841,
+ "th": -2.2951079663725436,
+ "start": [
+  2.688,
+  0.45,
+  2.5
+ ],
+ "map_pose": [
+  -3.021444997705247,
+  2.6219331676175908,
+  -2.2511216482516634
+ ],
+ "time": "2026-11-13 14:44:21",
+ "method": "5x5 m square fitted to the map walls; START corridor = Z31..Z51 (Z31 at the opening), red C_Z32 outside the opening (owner confirmed 2026-11-13)"
+}

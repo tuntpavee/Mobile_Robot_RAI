@@ -1,0 +1,157 @@
+{
+ "route": [
+  "C_Z45",
+  "C_Z13",
+  "C_Z44",
+  "C_Z35",
+  "C_Z14",
+  "C_Z52",
+  "C_Z33",
+  "C_Z32",
+  "C_Z11",
+  "C_Z21",
+  "C_Z54",
+  "C_Z22"
+ ],
+ "remaining_end": [],
+ "legs": [
+  {
+   "zone": "C_Z32 (red, pass)",
+   "status": "succeeded",
+   "drive_s": 28.3
+  },
+  {
+   "zone": "C_Z22",
+   "status": "confirmed en route",
+   "drive_s": 12.9,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    1.49,
+    1.54
+   ],
+   "in_zone": "C_Z22"
+  },
+  {
+   "zone": "C_Z21",
+   "status": "confirmed en route",
+   "drive_s": 13.7,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    1.5,
+    0.7
+   ],
+   "in_zone": "C_Z21"
+  },
+  {
+   "zone": "C_Z11",
+   "status": "succeeded",
+   "drive_s": 7.4,
+   "hold_s": 5.9,
+   "confirmed": true,
+   "field": [
+    0.93,
+    0.7
+   ],
+   "in_zone": "C_Z11"
+  },
+  {
+   "zone": "C_Z13",
+   "status": "confirmed en route",
+   "drive_s": 28.1,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    0.75,
+    2.53
+   ],
+   "in_zone": "C_Z13"
+  },
+  {
+   "zone": "C_Z14",
+   "status": "confirmed en route",
+   "drive_s": 13.7,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    0.68,
+    3.5
+   ],
+   "in_zone": "C_Z14"
+  },
+  {
+   "zone": "C_Z33",
+   "status": "confirmed en route",
+   "drive_s": 25.7,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    2.51,
+    2.51
+   ],
+   "in_zone": "C_Z33"
+  },
+  {
+   "zone": "C_Z44",
+   "status": "confirmed en route",
+   "drive_s": 15.5,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    3.44,
+    3.52
+   ],
+   "in_zone": "C_Z44"
+  },
+  {
+   "zone": "C_Z45",
+   "status": "succeeded",
+   "drive_s": 7.8,
+   "hold_s": 7.9,
+   "confirmed": true,
+   "field": [
+    3.48,
+    4.09
+   ],
+   "in_zone": "C_Z45"
+  },
+  {
+   "zone": "C_Z35",
+   "status": "confirmed en route",
+   "drive_s": 15.9,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    2.49,
+    4.33
+   ],
+   "in_zone": "C_Z35"
+  },
+  {
+   "zone": "C_Z54",
+   "status": "confirmed en route",
+   "drive_s": 27.9,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    4.32,
+    3.54
+   ],
+   "in_zone": "C_Z54"
+  },
+  {
+   "zone": "C_Z52",
+   "status": "confirmed en route",
+   "drive_s": 25.5,
+   "hold_s": 0.0,
+   "confirmed": true,
+   "field": [
+    4.3,
+    1.51
+   ],
+   "in_zone": "C_Z52"
+  }
+ ],
+ "total_s": 292.7
+}

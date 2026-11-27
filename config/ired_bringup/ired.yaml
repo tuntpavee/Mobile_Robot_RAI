@@ -1,0 +1,54 @@
+forward_kinematics_node:
+  ros__parameters:
+    motor_data_topic: "/ired/motor/data"
+    robot_speed_topic: "/ired/speed"
+    # Measured 2026-10-16: wheel diameter 0.127 m, center-to-wheel 0.203 m.
+    # wheel_seperation = 2 x center-to-wheel; rpm_to_mps = 2*pi*0.0635/60 = 0.0066497045 nominal,
+    # x 0.9832 from lidar wall test (effective rolling diameter 12.49 cm)
+    wheel_seperation: 0.406
+    rpm_to_mps: 0.0065380559
+
+inverse_kinematics_node:
+  ros__parameters:
+    cmd_vel_topic: "/cmd_vel"
+    motor_control_topic: "/ired/motor/speed_control"
+    wheel_seperation: 0.406
+    mps_to_rpm: 152.9506644907
+
+imu_node:
+  ros__parameters:
+    imu_raw_topic: "/ired/imu/raw"
+    imu_data_topic: "/ired/imu/data"
+    rpy_topic: "/ired/imu/rollpitchyaw"
+    motor_data_topic: "/ired/motor/data"
+    still_rpm: 0.5        # all wheels below this = robot still -> report 0 yaw rate, learn gyro bias
+    still_settle: 1.0
+    bias_alpha: 0.02
+    still_gyro_dps: 0.6   # and gyro below this, so turn starts are never zeroed
+
+odom_node:
+  ros__parameters:
+    odom_topic: "/odom"
+    joint_state_topic: "/joint_states"
+    motor_data_topic: "/ired/motor/data"
+    rpy_topic: "/ired/imu/rollpitchyaw"
+    robot_speed_topic: "/ired/speed"
+    odom_tf_publish: false
+    rpm_to_mps: 0.0065380559
+    wheel_radius: 0.06245  # effective (calibrated), nominal 0.0635
+
+iredcr_modbus_node:
+  ros__parameters:
+    imu_raw_topic: "/ired/imu/raw"
+    motor_control_topic: "/ired/motor/speed_control"
+    motor_data_topic: "/ired/motor/data"
+    port: "/dev/ttyMicro"
+    baud: 115200
+
+icp_gate_node:
+  ros__parameters:
+    icp_topic: "/odom_icp"
+    icp_gated_topic: "/odom_icp_gated"
+    motor_data_topic: "/ired/motor/data"
+    moving_rpm: 0.5
+    hold_time: 0.5

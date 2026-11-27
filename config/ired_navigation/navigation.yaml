@@ -1,0 +1,432 @@
+amcl:
+  ros__parameters:
+    alpha1: 0.4
+    alpha2: 0.4
+    alpha3: 0.1
+    alpha4: 0.1
+    alpha5: 0.1 
+    base_frame_id: "base_link"
+    beam_skip_distance: 0.5
+    beam_skip_error_threshold: 0.9
+    beam_skip_threshold: 0.3
+    do_beamskip: false
+    global_frame_id: "map"
+    lambda_short: 0.1
+    laser_likelihood_max_dist: 3.5  
+    laser_max_range: 6.0   
+    laser_min_range: -0.1   
+    laser_model_type: "likelihood_field"
+    max_beams: 200
+    max_particles: 2000
+    min_particles: 500
+    odom_frame_id: "odom"
+    pf_err: 0.05
+    pf_z: 0.99
+    recovery_alpha_fast: 0.1
+    recovery_alpha_slow: 0.001 
+    resample_interval: 1
+    robot_model_type: "nav2_amcl::OmniMotionModel"
+    save_pose_rate: 2.0   
+    sigma_hit: 0.12  
+    tf_broadcast: true
+    transform_tolerance: 0.5
+    update_min_a: 0.15  
+    update_min_d: 0.08  
+    z_hit: 0.65   
+    z_max: 0.05
+    z_rand: 0.25  
+    z_short: 0.05
+    scan_topic: scan_filtered
+    map_topic: map
+    set_initial_pose: true
+    always_reset_initial_pose: false
+    first_map_only: false
+    initial_pose:
+      x: 4.5
+      y: 0.5
+      z: 0.0
+      yaw: -3.1415926535
+
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: base_link
+    transform_tolerance: 0.5
+    filter_duration: 0.3
+    default_server_timeout: 500   # ms, default 20 is too short on the Pi under load
+    default_nav_to_pose_bt_xml: "/home/ired/ired_ws/src/ired_navigation/param/navigate_to_pose_no_spin.xml"  # 2026-11-12 narrow-gap fix (no Spin recovery: a 0.6 m square cannot turn in the 0.85 m gap)
+    default_nav_through_poses_bt_xml: "$(find-pkg-share nav2_bt_navigator)/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml"
+    always_reload_bt_xml: false
+    goal_blackboard_id: goal
+    goals_blackboard_id: goals
+    path_blackboard_id: path
+    navigators: ['navigate_to_pose', 'navigate_through_poses']
+    navigate_to_pose:
+      plugin: "nav2_bt_navigator::NavigateToPoseNavigator"
+    navigate_through_poses:
+      plugin: "nav2_bt_navigator::NavigateThroughPosesNavigator"
+    error_code_name_prefixes:
+      - assisted_teleop
+      - backup
+      - compute_path
+      - dock_robot
+      - drive_on_heading
+      - follow_path
+      - nav_thru_poses
+      - nav_to_pose
+      - spin
+      - route
+      - undock_robot
+      - wait
+
+docking_server:
+  ros__parameters:
+    dock_plugins: ['nova_carter_dock']
+    nova_carter_dock:
+      plugin: 'opennav_docking::SimpleChargingDock'
+    docks: ['home_dock','flex_dock1', 'flex_dock2']
+    home_dock:
+      type: 'nova_carter_dock'
+      frame: map
+      pose: [0.0, 0.0, 0.0]
+    flex_dock1:
+      type: 'nova_carter_dock'
+      frame: map
+      pose: [10.0, 10.0, 0.0]
+    flex_dock2:
+      type: 'nova_carter_dock'
+      frame: map
+      pose: [30.0, 30.0, 0.0]
+    enable_stamped_cmd_vel: true
+
+controller_server:
+  ros__parameters:
+    controller_frequency: 10.0
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.001
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.3
+    progress_checker_plugins: ["progress_checker"]
+    goal_checker_plugins: ["goal_checker"]
+    controller_plugins: ["FollowPath"]
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.05  # 2026-11-13 corridor (was 0.1)
+      movement_time_allowance: 20.0  # 2026-11-12 narrow-gap fix (was 10)
+    goal_checker:
+      stateful: true
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.25
+      yaw_goal_tolerance: 0.25
+    FollowPath:
+      plugin: "dwb_core::DWBLocalPlanner"
+      debug_trajectory_details: true
+      min_vel_x: -0.1    # Updated to allow reverse
+      min_vel_y: -0.1    # Balanced with max
+      max_vel_x: 0.1     # Reduced from 0.1 to match
+      max_vel_y: 0.1      # Reduced from 0.1 to match
+      max_vel_theta: 0.25   # Adjusted for stable rotation
+      min_speed_xy: 0.0
+      max_speed_xy: 0.1   # Matched to max_vel_x
+      min_speed_theta: 0.0
+      acc_lim_x: 0.3  # 2026-10-22 smooth tune
+      acc_lim_y: 0.3  # 2026-10-22 smooth tune
+      acc_lim_theta: 0.6  # 2026-10-22 smooth tune
+      decel_lim_x: -0.3  # 2026-10-22 smooth tune
+      decel_lim_y: -0.3  # 2026-10-22 smooth tune
+      decel_lim_theta: -0.6  # 2026-10-22 smooth tune
+      vx_samples: 10
+      vy_samples: 10
+      vtheta_samples: 10  # 2026-10-22 smooth tune
+      sim_time: 2.0  # 2026-10-22 smooth tune (was 1.5: only 15 cm lookahead at 0.1 m/s)
+      linear_granularity: 0.05
+      angular_granularity: 0.025
+      transform_tolerance: 0.2
+      xy_goal_tolerance: 0.05
+      trans_stopped_velocity: 0.03  # 2026-10-22 smooth tune (was 0.25 > max speed)
+      short_circuit_trajectory_evaluation: true
+      stateful: true
+      critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "PathDist", "GoalDist", "Twirling"]  # 2026-10-22 smooth tune (was + PathAlign, GoalAlign)
+      Twirling.scale: 10.0
+      BaseObstacle.scale: 0.05  # 2026-11-13 corridor (was 0.2)
+      PathAlign.scale: 32.0
+      PathAlign.forward_point_distance: 0.1
+      GoalAlign.scale: 24.0
+      GoalAlign.forward_point_distance: 0.1
+      PathDist.scale: 32.0
+      GoalDist.scale: 24.0
+      RotateToGoal.scale: 32.0
+      RotateToGoal.slowing_factor: 5.0
+      RotateToGoal.lookahead_time: -1.0
+    enable_stamped_cmd_vel: true
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      global_frame: odom
+      robot_base_frame: base_link
+      rolling_window: true
+      width: 3
+      height: 3
+      resolution: 0.05
+      footprint: '[[0.30, 0.30], [0.30, -0.30], [-0.30, -0.30], [-0.30, 0.30]]'
+      plugins: ["obstacle_layer", "inflation_layer"]
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.40  # 2026-11-13 corridor (was 0.55: the controller stalled in the 0.85 m corridor)
+        cost_scaling_factor: 10.0  # 2026-11-13 corridor (was 4)
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan mps
+        scan:
+          topic: /scan_filtered
+          max_obstacle_height: 2.0
+          clearing: true
+          marking: true
+          data_type: "LaserScan"
+        mps:                # 2026-11-13 MPS boxes from the camera (mps_detector.py); the lidar plane is above them
+          topic: /mps/obstacles
+          data_type: "PointCloud2"
+          marking: true
+          clearing: false
+          min_obstacle_height: 0.0
+          max_obstacle_height: 2.0
+          obstacle_max_range: 30.0   # the cloud is in the map frame: range is measured from the map origin
+          raytrace_max_range: 30.0
+          expected_update_rate: 0.0
+          observation_persistence: 0.0
+      static_layer:
+        map_subscribe_transient_local: true
+      always_send_full_costmap: true
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      global_frame: map
+      robot_base_frame: base_link
+      transform_tolerance: 0.5
+      footprint: '[[0.30, 0.30], [0.30, -0.30], [-0.30, -0.30], [-0.30, 0.30]]'
+      resolution: 0.05
+      track_unknown_space: true
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan mps
+        scan:
+          topic: /scan_filtered
+          max_obstacle_height: 2.0
+          clearing: true
+          marking: true
+          data_type: "LaserScan"
+          raytrace_max_range: 3.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 2.5
+          obstacle_min_range: 0.0
+        mps:                # 2026-11-13 MPS boxes from the camera (mps_detector.py); the lidar plane is above them
+          topic: /mps/obstacles
+          data_type: "PointCloud2"
+          marking: true
+          clearing: false
+          min_obstacle_height: 0.0
+          max_obstacle_height: 2.0
+          obstacle_max_range: 30.0   # the cloud is in the map frame: range is measured from the map origin
+          raytrace_max_range: 30.0
+          expected_update_rate: 0.0
+          observation_persistence: 0.0
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: true
+        transform_tolerance: 0.1
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.55  # 2026-11-12 stuck fix (was 0.35: path hugged walls)
+        cost_scaling_factor: 4.0  # 2026-11-12 stuck fix (was 12: softer, wider gradient keeps the robot centred)
+      always_send_full_costmap: true
+
+map_server:
+  ros__parameters:
+    yaml_filename: "map.yaml"
+
+map_saver:
+  ros__parameters:
+    save_map_timeout: 5.0
+    free_thresh_default: 0.25
+    occupied_thresh_default: 0.65
+    map_subscribe_transient_local: true
+
+planner_server:
+  ros__parameters:
+    expected_planner_frequency: 10.0
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner::NavfnPlanner"
+      tolerance: 0.5
+      use_astar: false
+      allow_unknown: true
+
+behavior_server:
+  ros__parameters:
+    local_costmap_topic: local_costmap/costmap_raw
+    local_footprint_topic: local_costmap/published_footprint
+    global_costmap_topic: global_costmap/costmap_raw
+    global_footprint_topic: global_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "wait", "assisted_teleop"]
+    spin:
+      plugin: "nav2_behaviors::Spin" 
+    backup:
+      plugin: "nav2_behaviors::BackUp" 
+    drive_on_heading:
+      plugin: "nav2_behaviors::DriveOnHeading" 
+    wait:
+      plugin: "nav2_behaviors::Wait" 
+    assisted_teleop:
+      plugin: "nav2_behaviors::AssistedTeleop" 
+    local_frame: odom
+    global_frame: map
+    robot_base_frame: base_link
+    transform_timeout: 0.1
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 1.0
+    min_rotational_vel: 0.4
+    rotational_acc_lim: 3.2
+    enable_stamped_cmd_vel: true
+
+waypoint_follower:
+  ros__parameters:
+    loop_rate: 20
+    stop_on_failure: false
+    waypoint_task_executor_plugin: "wait_at_waypoint"
+    wait_at_waypoint:
+      plugin: "nav2_waypoint_follower::WaitAtWaypoint"
+      enabled: true
+      waypoint_pause_duration: 200
+
+collision_monitor:
+  ros__parameters:
+    enabled: true
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+    cmd_vel_in_topic: "cmd_vel_smoothed"
+    cmd_vel_out_topic: "cmd_vel"
+    state_topic: "collision_monitor_state"
+    transform_tolerance: 0.5
+    source_timeout: 5.0
+    base_shift_correction: true
+    stop_pub_timeout: 2.0
+    enable_stamped_cmd_vel: true
+    use_realtime_priority: false
+    observation_sources: ["scan"]
+    scan:
+      source_timeout: 0.5
+      type: "scan"
+      topic: "/scan_filtered"
+      enabled: true
+    polygons: ["VelocityPolygonStop", "PolygonSlow"]  # 2026-11-12 stuck fix (was PolygonStop: a fixed stop zone froze the robot next to walls)
+    PolygonStop:
+      type: "polygon"  # 2026-11-12 narrow-gap fix (was circle r 0.35: hit the walls in the 0.85 m corridor)
+      points: "[[0.33, 0.33], [0.33, -0.33], [-0.33, -0.33], [-0.33, 0.33]]"   # footprint + 3 cm
+      action_type: "stop"
+      min_points: 4
+      visualize: true
+      polygon_pub_topic: "polygon_stop"
+      enabled: true
+    PolygonSlow:
+      type: "polygon"  # 2026-11-12 narrow-gap fix (was circle r 0.40)
+      points: "[[0.36, 0.36], [0.36, -0.36], [-0.36, -0.36], [-0.36, 0.36]]"   # footprint + 6 cm  # 2026-11-13 corridor (was +10 cm)
+      action_type: "slowdown"
+      min_points: 4
+      slowdown_ratio: 0.6   # was 0.3: 0.03 m/s + field wheel slip -> Failed to make progress
+      visualize: true
+      polygon_pub_topic: "polygon_slowdown"
+      enabled: true
+    PolygonLimit:
+      type: "circle"
+      radius: 0.17
+      action_type: "limit"
+      min_points: 4
+      linear_limit: 0.4
+      angular_limit: 0.5
+      visualize: true
+      polygon_pub_topic: "polygon_limit"
+      enabled: false
+    FootprintApproach:
+      type: "polygon"
+      action_type: "approach"
+      footprint_topic: "/local_costmap/published_footprint"
+      time_before_collision: 2.0
+      simulation_time_step: 0.02
+      min_points: 6
+      visualize: False
+      enabled: false
+    VelocityPolygonStop:  # 2026-11-12 stuck fix: stop only for obstacles in the direction of travel (omni)
+      type: "velocity_polygon"
+      action_type: "stop"
+      min_points: 4
+      visualize: true
+      enabled: true
+      polygon_pub_topic: "velocity_polygon_stop"
+      holonomic: true
+      velocity_polygons: ["rotate", "front", "left", "back", "right"]
+      rotate:            # (almost) no translation: corners of the 0.6 m square sweep a 0.42 m circle
+        points: "[[0.407, 0.168], [0.168, 0.407], [-0.168, 0.407], [-0.407, 0.168], [-0.407, -0.168], [-0.168, -0.407], [0.168, -0.407], [0.407, -0.168]]"
+        linear_min: 0.0
+        linear_max: 0.02
+        theta_min: -2.0
+        theta_max: 2.0
+        direction_start_angle: -3.1416
+        direction_end_angle: 3.1416
+      front:             # footprint (0.30) + 1 cm sides, + 10 cm ahead
+        points: "[[0.40, 0.31], [0.40, -0.31], [-0.31, -0.31], [-0.31, 0.31]]"
+        linear_min: 0.02
+        linear_max: 1.0
+        theta_min: -2.0
+        theta_max: 2.0
+        direction_start_angle: -0.7854
+        direction_end_angle: 0.7854
+      left:
+        points: "[[0.31, 0.40], [0.31, -0.31], [-0.31, -0.31], [-0.31, 0.40]]"
+        linear_min: 0.02
+        linear_max: 1.0
+        theta_min: -2.0
+        theta_max: 2.0
+        direction_start_angle: 0.7854
+        direction_end_angle: 2.3562
+      back:              # start > end: wraps through +-180 deg
+        points: "[[0.31, 0.31], [0.31, -0.31], [-0.40, -0.31], [-0.40, 0.31]]"
+        linear_min: 0.02
+        linear_max: 1.0
+        theta_min: -2.0
+        theta_max: 2.0
+        direction_start_angle: 2.3562
+        direction_end_angle: -2.3562
+      right:
+        points: "[[0.31, 0.31], [0.31, -0.40], [-0.31, -0.40], [-0.31, 0.31]]"
+        linear_min: 0.02
+        linear_max: 1.0
+        theta_min: -2.0
+        theta_max: 2.0
+        direction_start_angle: -2.3562
+        direction_end_angle: -0.7854
+
+velocity_smoother:
+  ros__parameters:
+    smoothing_frequency: 20.0
+    scale_velocities: false
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.10, 0.10, 0.25]  # 2026-10-22 smooth tune
+    min_velocity: [-0.10, -0.10, -0.25]  # 2026-10-22 smooth tune
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0
+    max_accel: [0.3, 0.3, 0.6]  # 2026-10-22 smooth tune
+    max_decel: [-0.3, -0.3, -0.6]  # 2026-10-22 smooth tune
+    odom_topic: "odometry/filtered" # Re-routed to the EKF output
+    odom_duration: 0.1
+    use_realtime_priority: false
+    enable_stamped_cmd_vel: true

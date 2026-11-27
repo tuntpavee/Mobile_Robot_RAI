@@ -1,0 +1,8 @@
+{
+ "pitch_deg": 9.8,
+ "range_scale": 1.0,
+ "rms_m": 0.008,
+ "note": "pitch-only refit (scale fixed 1.0 = tape-checked focal); joint fit was 9.3 deg / 1.11 (cam_extrinsics_fit_scale1.11.json)",
+ "samples": "/home/ired/odom_tools/cam_pitch_samples_20261114_155733.json",
+ "time": "2026-11-14 16:00"
+}
