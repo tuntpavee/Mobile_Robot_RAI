@@ -82,12 +82,20 @@ cd ~/ired_ws && colcon build --symlink-install
 
 From the panel: **Bringup start**, then **Nav2 start**, then **Localize at home**, then **Link start**, then **Mission 1** or **Mission 2**.
 
+## Testing with a local RefBox
+
+For practice without the referee, run the ILC RefBox (server, frontend and MQTT bridge) in Docker on a laptop: **[tuntpavee/Refbox_local](https://github.com/tuntpavee/Refbox_local)**.
+
+```bash
+git clone https://github.com/tuntpavee/Refbox_local.git && cd Refbox_local
+./refbox.sh challenge nav_easy        # Mission 1; exploration_easy for Mission 2
+./refbox.sh start                     # frontend: http://localhost:8080, robot broker: <laptop IP>:1883
+```
+
+In the robot panel, set the broker to the laptop's IP and the topic IP to the address that laptop's bridge maps to CYAN, then press **Link start**.
+
 ## Known issues
 
 - **Camera yaw:** box positions come out shifted sideways, more with distance (about 14°). Only the camera pitch is calibrated so far; a yaw calibration is the next step.
 - **Localization after carrying:** it is lost whenever the robot is carried. Always run *Localize at home* before a mission.
 - **Motors:** the PID undershoots (feedback about 91% of setpoint), so odometry always uses the measured feedback.
-
-## Team
-
-KMITL Robotics and AI, 01416511 Mobile Robots final project, 2026.
