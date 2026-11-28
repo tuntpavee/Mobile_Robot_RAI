@@ -2,7 +2,13 @@
 
 **iRED** is a 4-wheel X-drive omni robot built for the KMITL *Mobile Robots* final project, the **Industrial Logistics Challenge (ILC)**. It runs ROS 2 Jazzy on a Raspberry Pi 5. It navigates with a 2-D lidar and Nav2, finds MPS stations by their ArUco tags, and talks to the competition RefBox over MQTT.
 
+<p align="center"><img src="docs/ired_cad.png" width="380" alt="CAD render of the iRED robot"></p>
+
+<p align="center"><em>CAD model of iRED: a round, multi-deck chassis on four omni wheels in an X layout. Aluminium standoffs separate the decks, and the top deck carries a small arm mechanism.</em></p>
+
 <p align="center"><img src="docs/map_zones.png" width="520" alt="Competition map with the 25 ILC zones"></p>
+
+<p align="center"><em>Competition field with the 25 ILC zones.</em></p>
 
 ## The two missions
 
@@ -12,6 +18,23 @@
 | **2 · Exploration** | Pass C_Z32, find the 2 MPS boxes, report zone + rotation + type to the RefBox (10 min limit) | Both boxes right in the rehearsal (301 s). Latest run: 1 of 2 zones right, traced to a camera yaw offset (see *Known issues*) |
 
 Returning home is not scored, but both missions drive back to START by themselves.
+
+## Odometry test: 0.5 m circle
+
+<p align="center"><img src="docs/odom_circle_test.png" width="440" alt="Odometry estimates compared with an ideal 0.5 m circle"></p>
+
+The robot slid 0.5 m to the left, then drove one clockwise lap of a 0.5 m-radius circle with its heading held fixed, steered on lidar scan matching. Every odometry estimate was logged at once (`odom_tools/odom_compare.py`) and compared with the ideal circle (black dashed line).
+
+| Estimate | What it uses | Deviation from the ideal circle (max / RMS) |
+|---|---|---|
+| `encoder` | Wheel encoders only | **1.6 / 0.7 cm** |
+| `enc_old` | EKF: encoders (low covariance) + IMU | 1.7 / 0.7 cm |
+| `enc_now` | Main EKF: encoders (high covariance) + IMU + gated ICP velocity | 11.9 / 6.9 cm |
+| `noenc_raw` | EKF without encoders | 16.3 / 9.6 cm |
+| `noenc_gated` | EKF without encoders, ICP gated | diverged |
+| `icp` | Lidar scan matching only | follows the circle closely (plotted for reference) |
+
+**What it shows:** wheel odometry is accurate when all four wheels drive. Fusing ICP velocity over-counts distance, which stretches the `enc_now` loop outward. An EKF without encoders isn't usable: the gated variant drifts away completely. The same result showed up on straight 0.55–1 m legs measured with a tape: RMS error 4.0 cm for the encoders, 2.9 cm for ICP and 7.2 cm for `enc_now`. Full log: `odom_tools/ODOMETRY_NOTES.md`.
 
 ## Hardware
 
